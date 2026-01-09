@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Divine Password Page</title>
+  <style>
+    /* 🌈 सुंदर gradient background */
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffeb99, #ffc371, #ff9a9e);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    /* 💎 Glass-effect card */
+    .card {
+      background: rgba(255, 255, 255, 0.25);
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      text-align: center;
+      z-index: 10;
+      width: 100%;
+      max-width: 400px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.4);
+    }
+
+    label {
+      font-weight: bold;
+      font-size: 20px;
+      color: #4a3000;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .password-box {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 12px 40px 12px 12px;
+      font-size: 16px;
+      border: 2px solid rgba(0,0,0,0.15);
+      border-radius: 10px;
+      outline: none;
+      background: rgba(255,255,255,0.8);
+    }
+
+    input:focus {
+      border-color: #6b4500;
+      box-shadow: 0 0 6px rgba(107,69,0,0.3);
+    }
+
+    .eye {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 18px;
+      color: #4a3000;
+      user-select: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #4a3000;
+      color: #fff;
+      font-weight: bold;
+      margin-top: 18px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background: #6b4500;
+      transform: scale(1.03);
+    }
+
+    /* 📱 Responsive design */
+    @media (max-width: 480px) {
+      .card {
+        padding: 30px 20px;
+      }
+      label {
+        font-size: 18px;
+      }
+      input[type="password"], input[type="text"] {
+        font-size: 15px;
+      }
+      button {
+        font-size: 16px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <label for="pw">🔐 Enter Password</label>
+    <div class="password-box">
+      <input id="pw" type="password" placeholder="Password" autocomplete="off" />
+      <span id="eye" class="eye">👁️</span>
+    </div>
+    <button id="ok">OK</button>
+  </div>
+
+  <script>
+    const PASSWORD = '55055';
+    const input = document.getElementById('pw');
+    const btn = document.getElementById('ok');
+    const eye = document.getElementById('eye');
+
+    // 👁️ Show/hide password
+    eye.addEventListener('click', () => {
+      if (input.type === 'password') {
+        input.type = 'text';
+        eye.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        eye.textContent = '👁️';
+      }
+    });
+
+    // ✅ Password check
+    function checkAndRedirect() {
+      if (input.value === PASSWORD) {
+        window.location.href = 'home.html';
+      } else {
+        alert('❌ Incorrect password, please try again!');
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    btn.addEventListener('click', checkAndRedirect);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') checkAndRedirect();
+    });
+  </script>
+</body>
+</html>

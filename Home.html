@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Pandit - Diwali Pooja</title>
+
+  <style>
+  
+    body {
+      background-color: #fff6da;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      font-size: 48px;
+      color: #FFD700;
+      text-align: center;
+      text-shadow: 5px 3px 4px black;
+      margin-top: 20px;
+    }
+    .search-box input {
+      width: 50%;
+      padding: 12px 16px;
+      border-radius: 25px;
+      border: none;
+      background: #f6e7a3;
+      outline: none;
+      font-size: 15px;
+      margin-bottom: 50px;
+    }
+    .main-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      text-align: center;
+      width: 280px;
+      position: relative;
+    }
+    .tag {
+      background: #fde29b;
+      color: #7a4a00;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-weight: bold;
+      display: inline-block;
+      position: absolute;
+      top: 10px;
+      left: 10px;
+    }
+    .pooja-count {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #41c75c;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+    .pooja-img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin-top: 40px;
+    }
+    .description {
+      background: #fff2c6;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin: 15px 0;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+    }
+    .buy-btn,
+    .gift-btn {
+      background: #FFD700;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .gift-btn {
+      background: #ffc107;
+    }
+    .buy-btn:hover,
+    .gift-btn:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <h1>E-Pandit</h1>
+  <div class="search-box">
+    <center><input type="text" placeholder="Search pooja" /></center>
+  </div>
+
+  <div class="main-container">
+    <!-- Box 1 -->
+    <div class="card">
+      <div class="tag">Festival Pooja</div>
+      <div class="pooja-count">✨ 50 Daan</div>
+      <img src="diwalii.jpg" alt="Lakshmi" class="pooja-img" />
+      <h2>🪔 Diwali Pooja</h2>
+      <p class="description">
+        Special pooja rituals and ceremonies for Diwali.
+      </p>
+      <div class="btn-group">
+        <button class="buy-btn">Start Pooja</button>
+        <button class="gift-btn">Donate</button>
+      </div>
+    </div>
+
+    <!-- Box 2 -->
+    <div class="card">
+      <div class="pooja-count">✨ 20 Daan</div>
+      <img src="images.jfif" alt="Lakshmi" class="pooja-img" />
+      <h2>🏵️ Tulsi Vivah Pooja</h2>
+      <p class="description">
+        Special pooja rituals and ceremonies for Tulsi Vivah.
+      </p>
+      <div class="btn-group">
+        <button class="buy-btn">Start Pooja</button>
+        <button class="gift-btn">Donate</button>
+      </div>
+    </div>
+  </div>
+<hidden>
+  <!-- ElevenLabs Widget -->
+ <!-- <elevenlabs-convai agent-id="agent_7201k8bekz1efeb8csazt5281snn"></elevenlabs-convai><script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+-->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const buyButtons = document.querySelectorAll(".buy-btn");
+
+      // Function to simulate click after widget loads
+      function triggerAI() {
+        const interval = setInterval(() => {
+          // Widget ke andar button dhoondo
+          const callBtn = document.querySelector(
+            "elevenlabs-convai"
+          )?.shadowRoot?.querySelector("button");
+
+          if (callBtn) {
+            callBtn.click();
+            clearInterval(interval);
+            console.log(" AI Call Triggered!");
+          }
+        }, 1000); // check every 1 second
+      }
+
+      buyButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          triggerAI();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
